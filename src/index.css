@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Playfair Display", "Georgia", serif;
+  
+  --color-primary: #B76E79; /* Rose Gold */
+  --color-secondary: #F8D7DA; /* Soft Pink */
+  --color-accent: #C9A227; /* Gold */
+  --color-cream: #FFF8F5;
+  --color-ink: #2D2424; /* Dark Ink */
+
+  --animate-aurora: aurora 60s linear infinite;
+
+  @keyframes aurora {
+    from {
+      background-position: 50% 50%, 50% 50%;
+    }
+    to {
+      background-position: 350% 50%, 350% 50%;
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans antialiased selection:bg-primary/30;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-normal;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .arch-frame {
+    border-radius: 200px 200px 0 0;
+  }
+
+  .btn-editorial-primary {
+    @apply px-9 py-4 text-[10px] uppercase tracking-[2px] font-bold transition-all border bg-primary text-white border-primary hover:bg-ink hover:border-ink rounded-none;
+  }
+
+  .btn-editorial-secondary {
+    @apply px-9 py-4 text-[10px] uppercase tracking-[2px] font-bold transition-all border border-ink text-ink hover:bg-ink hover:text-cream rounded-none;
+  }
+}
